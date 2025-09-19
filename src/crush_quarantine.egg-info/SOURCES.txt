@@ -1,0 +1,13 @@
+LICENSE.txt
+setup.py
+src/crush_quarantine/__init__.py
+src/crush_quarantine/crush_shield.py
+src/crush_quarantine/detector.py
+src/crush_quarantine/distraction.py
+src/crush_quarantine/gamification.py
+src/crush_quarantine/reality.py
+src/crush_quarantine.egg-info/PKG-INFO
+src/crush_quarantine.egg-info/SOURCES.txt
+src/crush_quarantine.egg-info/dependency_links.txt
+src/crush_quarantine.egg-info/top_level.txt
+test/test_detector.py
