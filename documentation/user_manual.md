@@ -1,147 +1,44 @@
-# Crush Quarantine - User Manual
+# Small API guide
 
-**Version:** 0.1.0
-**Author:** Chheng Lydiya
+See the [README](../README.md) for installation and a complete shield example.
+All these helpers can be imported directly from `crush_quarantine`.
 
----
+| Helper | What it does |
+| --- | --- |
+| `CrushShield(target_name, *, chaos=False, reply_mode="neutral")` | Combines the helpers and keeps a session log. |
+| `detect_crush(text, *, chaos=False)` | Returns whether keywords match; optional chaos adds 1% false alarms. |
+| `generate_distraction()` | Picks a random task to do instead of daydreaming. |
+| `CrushMeter(target, level=100)` | Tracks a pretend crush level from 0 to 100. |
+| `reality_check()` | Picks a reality check. |
+| `disillusionment()` | Picks a silly roast. |
+| `auto_reply(mode="neutral")` | Suggests a neutral, busy, or ghost reply. |
+| `memetic_countermeasure()` | Returns an ASCII meme. |
+| `summon_friend_intervention()` | Returns a friend-style reminder. No friends are contacted. |
 
-## Table of Contents
+## Meter
 
-1. Introduction
-2. Getting Started
-3. Deploying your Crush Shield
-4. Responding to Messages
-5. Understanding the Crush Meter
-6. Logs and History
-7. Customization
-8. Tips & Tricks
+```python
+from crush_quarantine import CrushMeter
 
----
-
-## Introduction
-
-Welcome to **Crush Quarantine**, your personal anti-crush system!
-This tool helps you stay focused, gamifying the process of keeping crushes from taking over your life.
-
-the **Crush Shield** will detect crush-related messages and respond automatically with:
-
-- Distractions
-- Memes
-- Reality checks
-- Friend interventions
-
-Everything is tracked in the **Crush Meter** so you know how "dangerous" your crush intensity is.
-
----
-
-## Getting Started
-
-1. Install the package:
-
-    ``` bash
-    pip install -e src
-    ```
-
-2. Verify installation:
-
-    ``` bash
-    python3 demo/demo.py
-    ```
-
-You should see messages indicating your shield is deployed.
-
----
-
-## Deploying your Crush Shield
-
-``` python
-from crush_quarantine.crush_shield import CrushShield
-
-shield = CrushShield("Idk")
-shield.deploy()
+meter = CrushMeter("Lab partner", level=50)
+print(meter.reduce(10))  # Crush level reduced by 10%, current: 40%
+print(meter.boost(5))    # Crush level increased by 5%, current: 45%
+print(meter.status())   # Careful, feelings rising
 ```
 
-- `deploy()` activates the shield and logs the start time
-- The shield will now be ready to respond to incoming messages automatically
+Omit the amount for a random reduction of 5–20 or boost of 5–15.
+Amounts must be nonnegative integers; changes stop at 0 and 100.
+The returned message reports the actual change.
 
----
+## Customize the jokes
 
-## Responding to Messages
+Append to the module lists for the current process:
 
-``` python
-incoming_message = "I think I might have a crush on you..."
-result = shield.respond_to_message(incoming_message)
-print(result)
+```python
+from crush_quarantine.distraction import DISTRACTIONS
+
+DISTRACTIONS.append("Finally finish that side project")
 ```
 
-- If a crush is detected, the shield will:
-  - Send a distraction
-  - Generate a meme
-  - Reply with a neutral response
-  - Optionally trigger a friend intervention
-- If no crush is detected, no action is taken
-
-### Example Output
-
-``` yaml
-- Flagged crush:
-   Distraction: Cook instant noodles and reflect
-   Reply: busy atm :)
-   Meme: 
-      (\_/)
-      ( •_•)
-     / >💻   Not now, I'm coding.
-    
-   Crush level: Crush level reduced by 10%, current: 90%
-   Reality: Focus: your STM32 pinout is more reliable than them
-   Disillusion: They probably wear socks with sandals
-   Intervention: Hey! Lab reports > Love reports
-```
-
----
-
-## Understanding the Crush Meter
-
-The **Crush Meter** tracks your crush intensity:
-
-- 100% - Dangerously infatuated
-- 75% - Careful, feeling rising
-- 50% - Moderate crush
-- 25% - Loe crush, focus restored
-- 0% Crush fully quarantined
-
-Use the `shield.meter.status()` method to view the current level.
-
----
-
-## Logs and History
-
-Check what the shield has done:
-
-``` python
-for entry in shield.history():
-    print(entry)
-```
-
-- Each log entryu shows the actions taken for detected crushed
-- Logs help you track repeated distractions or interventions
-
----
-
-## Customization
-
-You can customize:
-
-- **Distractions:** Add your own tasks in `distraction.py`
-- **Memes:** Update or expand the `MEMES` list in `reality.py`
-- **Reality checks:** Modify `reality_check()` and `disillusionment()`
-- **Friend interventions:** Update `summon_friend_intervention()`
-
----
-
-## Tips & Tricks
-
-- Use the shield during study sessions for maximum efficiency
-- Customize distractions that you actually enjoy - soldering, coding, or music practice
-- Keep the Crush Meter visible to gamify your focus
-- Combine with your `demo.py` to simulate different crush scenarios
+`crush_quarantine.reality` also exposes `REALITY_CHECKS`, `DISILLUSIONS`,
+`NEUTRAL_REPLIES`, `MEMES`, and `INTERVENTIONS`. Keep each list nonempty.

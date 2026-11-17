@@ -1,76 +1,22 @@
-# gamification.py
+# CrushMeter
 
-Provides the **CrushMeter**, a gamified tracker to measure and manage your crush intensity over time.
+`CrushMeter(target, level=100)` tracks a pretend crush percentage.
+Starting levels must be integers from 0 to 100.
 
----
+| Method | Behavior |
+| --- | --- |
+| `reduce(amount=None)` | Subtracts the amount, or a random 5–20. Stops at 0. |
+| `boost(amount=None)` | Adds the amount, or a random 5–15. Stops at 100. |
+| `status()` | Returns the status below. |
 
-## Classes
+Both changes return a string reporting the actual change and current level.
+Explicit amounts must be nonnegative integers; zero is allowed.
+Invalid types (including booleans) raise `TypeError`; negative amounts
+or starting levels outside 0–100 raise `ValueError`.
 
-`CrushMeter`
-
-Tracks, reduces, and boosts the **crush level** in a gamified way.
-
-### Constructor
-
-```python
-CrushMeter(target: str, level: int = 100)
-```
-
-- `target: str` — Name of the crush target.
-- `level: int = 100` — Initial crush intensity (0–100%).
-- Initializes the crush level and associates it with a target.
-
----
-
-### Methods
-
-`reduce(amount: int = None) -> str`
-
-Reduces the crush level by a certain percentage.
-
-- If `amount` is not provided, a **random value between 5–20%** is chosen.
-- Level cannot go below 0.
-
-Returns a string summarizing the reduction.
-
-Example:
-
-```python
-from crush_quarantine.gamification import CrushMeter
-
-meter = CrushMeter("Idk")
-print(meter.reduce())
-# "Crush level reduced by 13%, current: 87%"
-```
-
-`boost(amount: int = None) -> str`
-
-Increases the crush level by a certain percentage.
-
-- If `amount` is not provided, a **random value between 5–15%** is chosen.
-- Level cannot exceed 1100%.
-
-Returns a string summarizing the increase.
-
-Example:
-
-```python
-print(meter.boost())
-# "Crush level increased by 10%, current: 97%"
-```
-
-`status() -> str`
-
-Returns a **status message** based on the current crush level:
-
-- `0%` → `"Immunity achieved! No more crush"`
-- `<30%` → `"You're in control"`
-- `<70%` → `"Careful, feeling rising"`
-- `>=70%` → `"Critical simp levels detected!"`
-
-Example:
-
-```python
-print(meter.status())
-# "Careful, feeling rising"
-```
+| Level | Status |
+| --- | --- |
+| 0 | Immunity achieved! No more crush |
+| 1–29 | You're in control |
+| 30–69 | Careful, feelings rising |
+| 70–100 | Critical simp levels detected! |

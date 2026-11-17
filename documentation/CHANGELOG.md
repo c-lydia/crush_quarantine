@@ -1,29 +1,18 @@
 # Changelog
 
-All notable changes to **Crush Quarantine** will be documented here.
+## Unreleased
 
-The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+- Added `crush-quarantine` and `python -m crush_quarantine` terminal commands.
+- Made detection predictable by default; opt into the original 1% false alarms with `chaos=True`.
+- Fixed “butterflies” detection and false matches on standalone “heard” and “fall”.
+- Normalized whitespace in messages.
+- Kept the meter within 0–100 and made its messages report actual changes.
+- Added validation for meter inputs and reply modes.
+- Exposed reply and meme helpers at package level; added shield reply-mode selection.
+- Replaced the ineffective negative test with regression coverage.
+- Fixed installation instructions and shortened the docs.
 
----
+## 0.1.0 — 2025-09-19
 
-## [0.1.0] - 2025-09-19
-
-### Added
-
-- Initial deployment of the **Crush Shield**
-- `detector.py` to detect incoming crush-related messages
-- `distraction.py` with distractions like "cook instant noodles" and "solder your STM32"
-- `reality.py` to provide brutal reality checks
-- `gamification.py` introducing the **Crush Meter** (™)
-- Firend intervention system to yell at you when you simp too hard
-- Interactive `demo.py`
-
-### Fixed
-
-- Patched infinite simping loop (previously you could not escape)
-- Neutral auto-replies no longer accidentally confess back
-
-### Known Issues
-
-- Crush Shield only works in code, not in real life
-- Intervention messages may trigger even when you just said "I like pizza"
+- Initial Crush Shield, keyword detector, distractions, memes, reality checks,
+  friend-style interventions, crush meter, and demo.

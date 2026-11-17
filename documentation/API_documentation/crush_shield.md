@@ -1,91 +1,22 @@
-# crush_shield.py
+# CrushShield
 
-The **main system** that deploys the Crush Shield and responds to incoming messages.
+```python
+from crush_quarantine import CrushShield
 
-It integrates detection, distractions, memes, reality checks, and friend interventions while tracking the Crush Meter.
-
----
-
-## Classes
-
-`CrushShield`
-
-Represents a protective shield against crush distractions for a given target
-
-### Constructor
-
-``` python
-CrushShield(target_name: str)
-```
-
-- `target_name: str` - Name of the person to monitor crush messages for
-- Initializes a `CrushMeter` and an empty action log
-
-### Methods
-
-`deploy()`
-
-Activates the Crush Shield
-
-- Sets `activated_at` timestamp
-- Logs and prints a deployment message
-
-Example:
-
-``` python
-from crush_quarantine.crush_shield import CrushShield
-
-shield = CrushShield("Idk")
+shield = CrushShield("Lab partner", chaos=False, reply_mode="neutral")
 shield.deploy()
-# [Fri Sep 19 00:00:00 2025] Shield deployed for Idk — distractions incoming.
+result = shield.respond_to_message("I like you")
 ```
 
-`respond_to_message(incoming_text: str) -> dict`
+- `target_name` is a display label, not a sender filter.
+- `chaos=True` enables 1% random false alarms.
+- `reply_mode` accepts `"neutral"`, `"busy"`, or `"ghost"`; other values raise `ValueError`.
+- `deploy()` records `activated_at`, logs, and prints an announcement.
+  It starts no background work and is optional before processing messages.
+- `respond_to_message(text)` returns `{"action": "noop"}` for an unmatched message.
+  A match returns `action="distract+reply"` plus string values for `distraction`,
+  `reply`, `meme`, `reduce`, `reality`, `disillusion`, and `intervention`.
+  It also reduces `shield.meter` by a random 5–20 points, stopping at zero.
+- `history()` returns a copy of the in-memory log, including deployments and all responses.
 
-Analyzes an incoming messages for potential crush content
-
-If detected, it triggers:
-
-- A **distraction** (`generate_distraction()`)
-- A **neutral auto-reply** (`auto_reply()`)
-- A **meme response** (`memetic_countermeasure()`)
-- **Reality check** (`reality_check()`)
-- **Disillusionment** (`disillusionment()`)
-- **Friend intervention** (`summon_friend_intervention()`)
-- **Crush Meter reduction** (`CrushMeter.reduce()`)
-
-Returns a dictionary with keys:
-
-- `"action"` - `"distract+reply"` or `"noop"`
-- `"distraction"` - selected distraction string
-- `"reply"` - auto-reply string
-- `"meme"` - ASCII meme string
-- `"reduce"` - Crush Meter reduction info
-- `"reality"` - reality check string
-- `"disillusion"` - disillusion message
-- `"intervention"` - friend intervention message
-
-Example:
-
-``` python
-result = shield.respond_to_message("I think I might have a crush on you...")
-print(result["action"])
-# "distract+reply"
-print(result["distraction"])
-# "Solve your TD"
-```
-
-`history() -> list[str]`
-
-Returns the **log of all shield actions**, including deployments and message responses
-
-Example:
-
-``` python
-log = shield.history()
-
-for entry in log:
-    print(entry)
-```
-
-This log can be used to review how the Crush Shield managed incoming crush messages over time
+Replies and interventions are generated text only. Nothing is sent or saved to disk.

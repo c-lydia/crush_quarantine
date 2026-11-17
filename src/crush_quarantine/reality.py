@@ -21,7 +21,7 @@ NEUTRAL_REPLIES = [
     "working on something rn",
     "let's talk later",
     "hahaha, true",
-    "that's interesting", 
+    "that's interesting",
     "wow cool"
 ]
 
@@ -42,7 +42,7 @@ MEMES = [
 INTERVENTIONS = [
     "Friend Alert: Stop daydreaming, start soldering",
     "Hey! Lab reports > Love reports",
-    "Remember, deadlines don't wait for crushed",
+    "Remember, deadlines don't wait for crushes",
     "SYSTEM INTERRUPT: Back to studying, soldier"
 ]
 
@@ -53,14 +53,15 @@ def disillusionment() -> str:
     return random.choice(DISILLUSIONS)
 
 def auto_reply(mode: str = "neutral") -> str:
+    """Suggest a reply without sending anything. Ghost mode returns silence."""
     if mode == "neutral":
         return random.choice(NEUTRAL_REPLIES)
     elif mode == "busy":
         return "afk, in lab :/ (lab's duties)"
     elif mode == "ghost":
         return ""
-    return random.choice(NEUTRAL_REPLIES)
-    
+    raise ValueError("mode must be 'neutral', 'busy', or 'ghost'")
+
 def memetic_countermeasure() -> str:
     return random.choice(MEMES)
 
